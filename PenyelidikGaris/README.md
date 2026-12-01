@@ -1,4 +1,4 @@
-# TULIS_DI_SINI: nama aplikasi
+# TULIS_DI_SINI: Penyelidik Garis
 
 > Baca `SOAL.md` dulu. Proposal dan Laporan Akhir dikumpulkan di Classroom (bukan di repo). Ganti semua `TULIS_DI_SINI` di berkas ini dan berkas catatan lain. Berkas yang masih memuat
 > `TULIS_DI_SINI` dianggap belum diisi.
@@ -18,7 +18,8 @@
 ## Ide dan pembeda
 
 - Ide dalam satu kalimat: Aplikasi pendorong pembelajaran yang interaktif untuk murid kelas 8 yang kesulitan saat menghitung gradien
-- Apa yang membuatnya berbeda dari aplikasi serupa lain: TULIS_DI_SINI
+- Apa yang membuatnya berbeda dari aplikasi serupa lain: Kami merangkai untuk siswa dalam belajar secara bertahap dan membaginya menjadi 3 level (materi selisih y, selisih x, dan mencari gradien). Di setiap akhir soal juga kami memberikan penjelasan materi dan juga kunci jawaban yang benarnya (bila siswa menjawab dengan salah). Aplikasi ini juga kami bikin dapat diakses secara offline tanpa memerlukan koneksi internet.
+
 
 ## Untuk guru
 
@@ -28,7 +29,7 @@
   2. Menentukan tanda gradien (positif, negatif, atau nol) dari arah kemiringan garis dan memahami alasannya
   3. Menggunakan nilai gradien yang ditemukan untuk memprediksi letak titik lain pada garis yang sama
 - Cakupan materi (dan sumber rujukannya): Gradien dari dua titik koordinat, gradien dari garis, identifikasi gradien positif/negatif, dan prediksi titik pada garis. (Sumber rujukan: Latihan soal dan kumpulan soal ulangan tahun-tahun sebelumnya yang diberikan guru 
-- Cara menjalankan dan memakai: 
+- Cara menjalankan dan memakai: TULIS_DI_SINI
 
 ## Rancangan
 
