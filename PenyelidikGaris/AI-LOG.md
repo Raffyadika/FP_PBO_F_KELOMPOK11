@@ -7,7 +7,6 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ### Bagian 1: layar awal dan penghapusan folder Contoh
 
-- Prompt (ringkas): memberi kerangka proyek dari dosen (template.zip) dan meminta aplikasi Penyelidik Garis dikerjakan bertahap, dimulai dari tahap awal saja.
 - Bagian yang dipakai dari AI:
   1. `src/Aplikasi/FormUtama.cs` baru sebagai layar awal: judul, kotak "Cara bermain", tiga tombol level (Level 2 dan 3 terkunci), dan tombol Keluar, disusun dengan `TableLayoutPanel`. Isinya hanya tampilan, tanpa logika.
   2. Penghapusan folder `src/Logika/Contoh` sesuai petunjuk di `SOAL.md`.

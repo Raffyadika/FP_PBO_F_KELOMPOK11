@@ -1,9 +1,8 @@
 namespace Aplikasi;
 
-/// <summary>
-/// Layar awal Penyelidik Garis (Tahap 1: kerangka). Hanya tampilan: judul, cara bermain, dan pilihan level.
+/// Layar awal Penyelidik Garis. Hanya tampilan: judul, cara bermain, dan pilihan level.
 /// Tidak berisi logika; level akan dihubungkan ke proyek Logika pada tahap berikutnya.
-/// </summary>
+
 public class FormUtama : Form
 {
     private readonly Label _status;
@@ -71,7 +70,7 @@ public class FormUtama : Form
             Margin = new Padding(0, 0, 0, 12),
         };
         var level1 = BuatTombolLevel("Level 1", true);
-        level1.Click += (_, _) => _status!.Text = "Level 1 akan tersedia pada tahap berikutnya.";
+        level1.Click += (_, _) => _status!.Text = "Level 1.";
         daftarLevel.Controls.Add(level1);
         daftarLevel.Controls.Add(BuatTombolLevel("Level 2" + Environment.NewLine + "(terkunci)", false));
         daftarLevel.Controls.Add(BuatTombolLevel("Level 3" + Environment.NewLine + "(terkunci)", false));
@@ -88,7 +87,7 @@ public class FormUtama : Form
 
         _status = new Label
         {
-            Text = "Tahap 1: kerangka aplikasi. Level dihubungkan ke logika pada tahap berikutnya.",
+            Text = "Tes 123.",
             ForeColor = Color.DimGray,
             AutoSize = true,
             Anchor = AnchorStyles.None,
