@@ -68,6 +68,15 @@ classDiagram
 dotnet run --project src/Aplikasi     # menjalankan aplikasi
 ```
 
+## Membuat paket rilis
+
+```bash
+dotnet publish src/Aplikasi -c Release -r win-x64 --self-contained true -o terbit
+```
+
+Kompres folder `terbit` menjadi zip, lalu unggah ke GitHub Releases di repo ini (tab Releases > Draft a new release).
+Salin tautannya ke bagian **Tautan** di atas. Uji paket itu di komputer lain sebelum pos berikutnya.
+
 ## Status persyaratan
 
 Isi dengan `selesai`, `sebagian`, atau `belum`.
