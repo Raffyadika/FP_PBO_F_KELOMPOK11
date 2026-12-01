@@ -1,7 +1,8 @@
 namespace Logika;
 
-
-/// KERANGKA sudah disediakan: penyimpanan di memori, tanpa berkas. Hilang saat aplikasi ditutup.
+/// <summary>
+/// KERANGKA (sudah disediakan): penyimpanan di memori, tanpa berkas. Hilang saat aplikasi ditutup.
+/// </summary>
 
 public class PenyimpananMemori : IPenyimpanan
 {
