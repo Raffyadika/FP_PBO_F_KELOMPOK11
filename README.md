@@ -62,20 +62,11 @@ classDiagram
     IPenyimpanan <|.. PenyimpananBerkas
 ```
 
-## Cara menjalankan (untuk pengembang)
+## Cara menjalankan
 
 ```bash
 dotnet run --project src/Aplikasi     # menjalankan aplikasi
 ```
-
-## Membuat paket rilis
-
-```bash
-dotnet publish src/Aplikasi -c Release -r win-x64 --self-contained true -o terbit
-```
-
-Kompres folder `terbit` menjadi zip, lalu unggah ke GitHub Releases di repo ini (tab Releases > Draft a new release).
-Salin tautannya ke bagian **Tautan** di atas. Uji paket itu di komputer lain sebelum pos berikutnya.
 
 ## Status persyaratan
 
@@ -83,10 +74,10 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
-| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | belum | Tahap 1: kerangka dan layar awal dapat dijalankan |
+| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | belum | kerangka dan layar awal dapat dijalankan |
 | K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | belum | |
 | K6 | Event | belum | |
-| K7 | Logika murni | sebagian | Proyek Logika belum merujuk WinForms; kelas logika belum dibuat |
+| K7 | Logika murni | sebagian | kelas logika belum dibuat |
 
 ## Yang belum selesai
 
