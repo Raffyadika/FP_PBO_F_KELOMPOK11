@@ -11,21 +11,24 @@
 
 | Nama | NRP | Akun GitHub |
 |---|---|---|
-| TULIS_DI_SINI | | |
-| | | |
-| | | |
+| Muhammad Raffy Adika Putra Riyanto | 5025251229 | Raffyadika |
+| Kezia Livina | 5025251207 | piZIAhut |
+| Aghazy Setyo Nugroho | 5025251255 | AghazySky |
 
 ## Ide dan pembeda
 
-- Ide dalam satu kalimat: TULIS_DI_SINI
+- Ide dalam satu kalimat: Aplikasi pendorong pembelajaran yang interaktif untuk murid kelas 8 yang kesulitan saat menghitung gradien
 - Apa yang membuatnya berbeda dari aplikasi serupa lain: TULIS_DI_SINI
 
 ## Untuk guru
 
-- Mata pelajaran dan jenjang: TULIS_DI_SINI
-- Tujuan belajar: TULIS_DI_SINI
-- Cakupan materi (dan sumber rujukannya): TULIS_DI_SINI
-- Cara menjalankan dan memakai: TULIS_DI_SINI
+- Mata pelajaran dan jenjang: Matematika SMP
+- Tujuan belajar:
+  1. Menentukan nilai naik (selisih $y$) dan maju (selisih $x$) dari dua titik atau gambar garis di grid koordinat, lalu menghitung $\text{gradien} = \frac{\text{naik}}{\text{maju}}$
+  2. Menentukan tanda gradien (positif, negatif, atau nol) dari arah kemiringan garis dan memahami alasannya
+  3. Menggunakan nilai gradien yang ditemukan untuk memprediksi letak titik lain pada garis yang sama
+- Cakupan materi (dan sumber rujukannya): Gradien dari dua titik koordinat, gradien dari garis, identifikasi gradien positif/negatif, dan prediksi titik pada garis. (Sumber rujukan: Latihan soal dan kumpulan soal ulangan tahun-tahun sebelumnya yang diberikan guru 
+- Cara menjalankan dan memakai: 
 
 ## Rancangan
 
