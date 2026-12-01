@@ -29,7 +29,7 @@
 
 ## Rancangan
 
-Rancangan awal (belum seluruhnya ada di kode; diperbarui tiap tahap sampai cocok dengan kode). Proyek `Logika` berisi seluruh logika tanpa tampilan; proyek `Aplikasi` hanya form. Pola yang direncanakan: Strategy untuk penjelasan kesalahan (`IPenjelasKesalahan`), dan dependency injection untuk penyimpanan (`IPenyimpanan`).
+Rancangan awal belum seluruhnya ada di kode. Proyek `Logika` berisi seluruh logika tanpa tampilan, proyek `Aplikasi` hanya form. Pola yang direncanakan: Strategy untuk penjelasan kesalahan (`IPenjelasKesalahan`), dan dependency injection untuk penyimpanan (`IPenyimpanan`).
 
 ```mermaid
 classDiagram
