@@ -1,13 +1,29 @@
+using Aplikasi.Services;
+using Logika;
+
 namespace Aplikasi;
-
-/// Layar awal Penyelidik Garis. Hanya tampilan: judul, cara bermain, dan pilihan level.
-
 public class FormUtama : Form
 {
+    private readonly IReadOnlyList<Level> _daftarLevel = BankSoal.BuatSemuaLevel();
+
+    private readonly IReadOnlyList<IPenjelasKesalahan> _penjelas = new List<IPenjelasKesalahan>
+    {
+        new PenjelasSelisihTertukar(),
+        new PenjelasPenjumlahan(),
+        new PenjelasTandaNegatif(),
+        new PenjelasGradienBukanHasilBagi(),
+    };
+
+    private readonly RepositoriProgres _repositori;
+    private readonly ProgresPemain _progres;
+    private readonly List<Button> _tombolLevel = new();
     private readonly Label _status;
 
     public FormUtama()
     {
+        _repositori = new RepositoriProgres(new PenyimpananBerkas("PenyelidikGaris"), _daftarLevel.Count);
+        _progres = _repositori.MuatAtauBaru();
+
         Text = "Penyelidik Garis";
         ClientSize = new Size(1200, 640);
         StartPosition = FormStartPosition.CenterScreen;
@@ -61,18 +77,26 @@ public class FormUtama : Form
                    "3. Tekan \"Periksa\", lalu baca penjelasannya.",
         });
 
-        var daftarLevel = new FlowLayoutPanel
+        var daftarTombol = new FlowLayoutPanel
         {
             AutoSize = true,
             WrapContents = false,
             Anchor = AnchorStyles.None,
             Margin = new Padding(0, 0, 0, 12),
         };
-        var level1 = BuatTombolLevel("Level 1", true);
-        level1.Click += (_, _) => _status!.Text = "Level 1.";
-        daftarLevel.Controls.Add(level1);
-        daftarLevel.Controls.Add(BuatTombolLevel("Level 2" + Environment.NewLine, false));
-        daftarLevel.Controls.Add(BuatTombolLevel("Level 3" + Environment.NewLine, false));
+        foreach (var level in _daftarLevel)
+        {
+            var tombol = new Button
+            {
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                Size = new Size(220, 110),
+                Margin = new Padding(12),
+            };
+            var levelIni = level;
+            tombol.Click += (_, _) => MulaiLevel(levelIni);
+            _tombolLevel.Add(tombol);
+            daftarTombol.Controls.Add(tombol);
+        }
 
         var keluar = new Button
         {
@@ -86,7 +110,6 @@ public class FormUtama : Form
 
         _status = new Label
         {
-            Text = "Tes 123.",
             ForeColor = Color.DimGray,
             AutoSize = true,
             Anchor = AnchorStyles.None,
@@ -95,18 +118,70 @@ public class FormUtama : Form
         susunan.Controls.Add(judul, 0, 1);
         susunan.Controls.Add(subjudul, 0, 2);
         susunan.Controls.Add(petunjuk, 0, 3);
-        susunan.Controls.Add(daftarLevel, 0, 4);
+        susunan.Controls.Add(daftarTombol, 0, 4);
         susunan.Controls.Add(keluar, 0, 5);
         susunan.Controls.Add(_status, 0, 6);
         Controls.Add(susunan);
+
+        PerbaruiTombol();
+        if (_repositori.ProgresDipulihkan)
+            _status.Text = "Data progres sebelumnya tidak dapat dibaca, jadi permainan dimulai dari awal.";
     }
 
-    private static Button BuatTombolLevel(string teks, bool aktif) => new()
+    private void PerbaruiTombol()
     {
-        Text = teks,
-        Enabled = aktif,
-        Font = new Font("Segoe UI", 16, FontStyle.Bold),
-        Size = new Size(220, 110),
-        Margin = new Padding(12),
-    };
+        for (var i = 0; i < _daftarLevel.Count; i++)
+        {
+            var level = _daftarLevel[i];
+            var terbuka = _progres.LevelTerbukaUntuk(level.Nomor);
+            _tombolLevel[i].Enabled = terbuka;
+            _tombolLevel[i].Text = terbuka
+                ? $"Level {level.Nomor}{Environment.NewLine}{Bintang(_progres.BintangLevel(level.Nomor))}"
+                : $"Level {level.Nomor}{Environment.NewLine}(terkunci)";
+        }
+    }
+
+    private static string Bintang(int jumlah) =>
+        string.Join(" ", Enumerable.Range(1, ProgresPemain.BintangMaksimal).Select(i => i <= jumlah ? "\u2605" : "\u2606"));
+
+
+    private void MulaiLevel(Level level)
+    {
+        Hide();
+        try
+        {
+            var lanjutMain = true;
+            while (lanjutMain)
+            {
+                lanjutMain = false;
+                var sesi = new SesiLatihan(level, _progres, _repositori, _penjelas);
+
+                using var formBelajar = new FormBelajar(sesi);
+                formBelajar.ShowDialog();
+                if (formBelajar.HasilLevel is not { } hasil)
+                    break;
+
+                var adaBerikutnya = level.Nomor < _daftarLevel.Count && _progres.LevelTerbukaUntuk(level.Nomor + 1);
+                using var formHasil = new FormHasil(hasil, adaBerikutnya);
+                formHasil.ShowDialog();
+
+                switch (formHasil.Pilihan)
+                {
+                    case PilihanHasil.Ulangi:
+                        lanjutMain = true;
+                        break;
+                    case PilihanHasil.Berikutnya:
+                        level = _daftarLevel[level.Nomor];
+                        lanjutMain = true;
+                        break;
+                }
+            }
+        }
+        finally
+        {
+            Show();
+            PerbaruiTombol();
+            _status.Text = "";
+        }
+    }
 }
