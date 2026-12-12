@@ -17,3 +17,13 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 ## Anggota 2 (akun GitHub: piZIAhut)
 
 ## Anggota 3 (akun GitHub: AghazySky)
+
+### Bagian 1: level, bank soal, progres pemain, dan sesi latihan (Backend 2)
+
+- Prompt (ringkas): membuat kelas Backend 2 di `src/Logika` untuk 3 level soal, penyimpanan progres ke JSON, `IDisposable`, dan pengatur sesi latihan dengan event.
+- Bagian yang dipakai dari AI:
+  1. `Level.cs` dan `BankSoal.cs` (3 level berisi 36 soal beserta penentuan titik prediksi di grid).
+  2. `ProgresPemain.cs`, `ProgresRusakException.cs`, `RepositoriProgres.cs`, dan `PencatatProgres.cs` untuk simpan dan muat progres lewat `IPenyimpanan` saat `Dispose`.
+  3. `TahapSoal.cs`, `HasilLevel.cs`, dan `SesiLatihan.cs` untuk mengatur percobaan jawaban, skor, bintang, dan event ke form.
+- Yang diubah dari hasil AI: tidak membuat ulang `PenyimpananBerkas.cs` karena sudah ada di kerangka awal, tidak memakai berkas unit test (`*Tests.cs`) karena pengujian dilakukan manual di aplikasi, serta menyesuaikan integrasinya dengan kelas Backend 1.
+- Pengujian sendiri (`dotnet run --project src/Aplikasi`): proyek berhasil dijalankan, mencoba mengerjakan soal sampai level selesai untuk mengecek skor, bintang, pembukaan level berikutnya, dan simpanan `progres.json` di `%AppData%`.
