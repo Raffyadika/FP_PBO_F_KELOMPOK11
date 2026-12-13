@@ -2,6 +2,7 @@ using Aplikasi.Services;
 using Logika;
 
 namespace Aplikasi;
+
 public class FormUtama : Form
 {
     private readonly IReadOnlyList<Level> _daftarLevel = BankSoal.BuatSemuaLevel();
@@ -47,7 +48,7 @@ public class FormUtama : Form
         {
             Text = "Penyelidik Garis",
             Font = new Font("Segoe UI", 30, FontStyle.Bold),
-            ForeColor = Color.FromArgb(47, 109, 181),
+            ForeColor = Color.Black,
             AutoSize = true,
             Anchor = AnchorStyles.None,
             Margin = new Padding(0, 0, 0, 6),
@@ -56,6 +57,7 @@ public class FormUtama : Form
         {
             Text = "Latihan gradien garis untuk siswa SMP kelas 8",
             Font = new Font("Segoe UI", 16),
+            ForeColor = Color.Black,
             AutoSize = true,
             Anchor = AnchorStyles.None,
             Margin = new Padding(0, 0, 0, 18),

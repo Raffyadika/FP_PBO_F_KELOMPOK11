@@ -8,11 +8,17 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 ### Bagian 1: layar awal dan penghapusan folder Contoh
 
 - Bagian yang dipakai dari AI:
-  1. `src/Aplikasi/FormUtama.cs` baru sebagai layar awal: judul, kotak "Cara bermain", tiga tombol level (Level 2 dan 3 terkunci), dan tombol Keluar, disusun dengan `TableLayoutPanel`. Isinya hanya tampilan, tanpa logika.
-  2. Penghapusan folder `src/Logika/Contoh` sesuai petunjuk di `SOAL.md`.
+  1. Penghapusan folder `src/Logika/Contoh` sesuai petunjuk di `SOAL.md`.
 - Catatan: kode ini belum dikompilasi oleh AI (tidak ada .NET SDK untuk Windows Forms di lingkungan AI).
-- Yang diubah dari hasil AI: TULIS_DI_SINI
-- Pengujian sendiri (`dotnet run --project src/Aplikasi`): TULIS_DI_SINI
+
+### Bagian 2: model perhitungan, soal, dan pemeriksaan jawaban (Backend 1)
+
+- Prompt (ringkas): meminta penjelasan fungsi dan cara kerja kelas-kelas Backend 1 di `src/Logika`.
+- Bagian yang dipakai dari AI (penjelasan):
+  1. `Titik.cs`, `Pecahan.cs`, dan `Garis.cs`: koordinat yang tidak dapat diubah, pecahan yang disederhanakan otomatis, serta perhitungan naik, maju, dan gradien.
+  2. `Jawaban.cs`, `PembacaJawaban.cs`, dan `JawabanTidakValidException.cs`: mengubah teks isian menjadi angka atau pecahan dan menolak isian yang tidak valid.
+  3. `Soal.cs`, `SoalDuaTitik.cs`, dan `SoalGarisGrid.cs`: abstract class, pewarisan, polimorfisme, dan pemeriksaan jawaban.
+  4. `HasilPeriksa.cs` dan `IPenjelasKesalahan.cs`: hasil benar atau salah tiap isian dan kontrak untuk penjelasan kesalahan.
 
 ## Anggota 2 (akun GitHub: piZIAhut)
 
