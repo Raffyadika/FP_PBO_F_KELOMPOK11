@@ -5,7 +5,7 @@
 
 ## Tautan
 
-- Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): TULIS_DI_SINI
+- Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): https://github.com/Raffyadika/FP_PBO_F_KELOMPOK11/releases/download/v1.0/terbit.zip
 
 ## Kelompok
 
