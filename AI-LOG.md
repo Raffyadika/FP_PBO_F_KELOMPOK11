@@ -22,6 +22,28 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ## Anggota 2 (akun GitHub: piZIAhut)
 
+### Bagian 1: Persiapan pengerjaan 
+- Prompt (ringkas): cara membuat interface .NET Windows Forms jika memakai MacBook.
+- Bagian yang dipakai dari AI (penjelasan):
+  1. Penjelasan bahwa Windows Forms tidak bisa dijalankan langsung di macOS.
+  2. Opsi menjalankan Windows lewat virtual machine (Parallels atau UTM).
+  3. Saran menulis kode di MacBook, lalu menguji di laptop Windows.
+- Yang diubah dari hasil AI: Tidak memakai virtual machine, tetapi meminjam laptop Windows.
+
+### Bagian 2: tampilan aplikasi (Frontend)
+- Prompt (ringkas):
+  1.Cara menjaga desain tetap konsisten dan posisinya sesuai ukuran layar.
+  2.Cara menerapkan event handling yang benar.
+  3.Cara mengatur posisi level dan bintang agar sesuai contoh.
+  4.Cara menggambar grid, perpindahan antar form, serta pengaturan status tombol dan isian.
+- Bagian yang dipakai dari AI:
+  1.`FormBelajar.cs`, `FormUtama.cs`, dan `PanelGrid.cs`: pembagian layar dengan `TableLayoutPanel`, posisi tengah dengan `Anchor`, teks turun baris lewat `AturLebarTeks`, dan grid yang tetap persegi.
+  2.`FormBelajar.cs`, `FormUtama.cs`, dan `FormHasil.cs`: event tombol dengan `Click`, langganan event sesi dengan `+=`, dan pelepasannya di `OnFormClosed`.
+  3.`FormUtama.cs` dan `FormHasil.cs`: susunan tombol level, `PerbaruiTombol`, dan method `Bintang`.
+  4.`PanelGrid.cs`, `FormUtama.cs`, dan `FormBelajar.cs`: menggambar di `OnPaint`, perpindahan form lewat `MulaiLevel`, dan status tombol serta isian lewat `AturTahap`.
+
+
+
 ## Anggota 3 (akun GitHub: AghazySky)
 
 ### Bagian 1: level, bank soal, progres pemain, dan sesi latihan (Backend 2)
